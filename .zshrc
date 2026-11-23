@@ -197,8 +197,8 @@ export PATH="$HOME/.local/bin:$PATH"
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 # source ~/.config/zsh/zsh-vi-mode/zsh-vi-mode.plugin.zsh
-bindkey '^y' autosuggest-accept
 bindkey -v
+bindkey '^y' autosuggest-accept
 bindkey "^H" backward-delete-char
 bindkey "^?" backward-delete-char
 bindkey "^W" backward-kill-word

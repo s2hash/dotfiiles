@@ -32,14 +32,19 @@ vim.schedule(function()
 	vim.opt.clipboard = "unnamedplus"
 end)
 
--- Over SSH there is no local clipboard tool, so copy and paste via OSC 52
--- through the terminal's (i.e. the local machine's) clipboard.
+-- Over SSH there is no local clipboard tool, so yank via OSC 52 to the
+-- terminal's (i.e. the local machine's) clipboard. Paste only from nvim's own
+-- register so the remote side never reads the system clipboard; use Cmd+V
+-- for system paste.
 if vim.env.SSH_TTY then
 	local osc52 = require("vim.ui.clipboard.osc52")
+	local function paste()
+		return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+	end
 	vim.g.clipboard = {
 		name = "OSC 52",
 		copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
-		paste = { ["+"] = osc52.paste("+"), ["*"] = osc52.paste("*") },
+		paste = { ["+"] = paste, ["*"] = paste },
 	}
 end
 

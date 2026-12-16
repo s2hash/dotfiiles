@@ -46,6 +46,7 @@ dap.listeners.before.event_exited["dapui_config"] = dapui.close
 require("config.dap.go")
 
 --- c c++ rust: prefer codelldb if installed, otherwise fall back to gdb ---
+--- For mac codelldb works for rust but rust-gdb does not
 if vim.fn.executable(vim.fn.expand("~/.local/share/codelldb/extension/adapter/codelldb")) == 1 then
 	require("config.dap.c-cpp-rust-lldb")
 else

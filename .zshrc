@@ -196,6 +196,27 @@ export PATH="$HOME/.local/bin:$PATH"
 
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+
+# global autosuggest switch: `autosuggest on|off|toggle` applies to every open shell at its next prompt
+_autosuggest_off_flag="$HOME/.cache/zsh-autosuggest-off"
+_autosuggest_sync() {
+  if [[ -e $_autosuggest_off_flag ]]; then
+    typeset -g _ZSH_AUTOSUGGEST_DISABLED
+  else
+    unset _ZSH_AUTOSUGGEST_DISABLED
+  fi
+}
+autosuggest() {
+  case "$1" in
+    on)     rm -f "$_autosuggest_off_flag" ;;
+    off)    mkdir -p "${_autosuggest_off_flag:h}" && touch "$_autosuggest_off_flag" ;;
+    toggle) [[ -e $_autosuggest_off_flag ]] && autosuggest on || autosuggest off ;;
+    *)      [[ -e $_autosuggest_off_flag ]] && echo "autosuggest: off" || echo "autosuggest: on"; return ;;
+  esac
+  _autosuggest_sync
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _autosuggest_sync
 # source ~/.config/zsh/zsh-vi-mode/zsh-vi-mode.plugin.zsh
 bindkey -v
 bindkey '^y' autosuggest-accept
